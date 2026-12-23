@@ -33,7 +33,7 @@ CARE_TYPES = {
 
 # Our name for a field -> the CRM API's name. `python pipeline.py check` verifies these.
 FIELDS = {
-    "id": "id", "name": "name", "parent_id": "parent_id", "status": "status",
+    "id": "account_id", "name": "name", "parent_id": "parent_id", "status": "status",
     "care_type": "care_type", "phone": "phone", "street": "billing_street",
     "city": "billing_city", "state": "billing_state", "zip": "billing_zip",
     "revenue": "lifetime_revenue", "ar": "outstanding_ar",

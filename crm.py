@@ -30,29 +30,29 @@ class CRM:
             raise RuntimeError(f"CRM said {r.status_code} to {method} {path}: {r.text[:300]}")
         return r.json()
 
-    def _all(self, path):
+    def _all(self, path, key):
         rows, page = {}, 1
         while True:
             body = self._call("GET", path, params={"page": page, "page_size": 50})
             batch = body if isinstance(body, list) else next(
                 (v for v in body.values() if isinstance(v, list)), [])
-            new = {r["id"]: r for r in batch if r["id"] not in rows}
+            new = {r[key]: r for r in batch if r[key] not in rows}
             if not new:
                 return list(rows.values())
             rows.update(new)
             page += 1
 
     def raw_accounts(self):
-        return self._all("/accounts")
+        return self._all("/accounts", FIELDS["id"])
 
     def accounts(self):
         return [from_api(r) for r in self.raw_accounts()]
 
     def contacts(self):
-        return self._all("/contacts")
+        return self._all("/contacts", "contact_id")
 
     def _one(self, body):
-        return from_api(body if "id" in body else next(v for v in body.values() if isinstance(v, dict)))
+        return from_api(body if FIELDS["id"] in body else next(v for v in body.values() if isinstance(v, dict)))
 
     def get(self, account_id):
         return self._one(self._call("GET", f"/accounts/{account_id}"))
