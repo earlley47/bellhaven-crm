@@ -1,0 +1,6 @@
+# Daily at 6:00 AM on the machine that hosts the review app, because both share data/review.db.
+CRON_TZ=Asia/Manila
+0 6 * * * cd /path/to/bellhaven-crm && python3 pipeline.py run >> data/pipeline.log 2>&1
+
+# Windows equivalent (Command Prompt; edit the path):
+# schtasks /Create /SC DAILY /ST 06:00 /TN BellhavenCRM /TR "cmd /c cd /d C:\path\to\bellhaven-crm && python pipeline.py run >> data\pipeline.log 2>&1"
